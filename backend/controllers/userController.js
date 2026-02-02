@@ -6,8 +6,8 @@ const createUser = asyncHandler(async(req,res)=>{
     if(!userName || !email || !password){
         throw new Error("Please fill all the fields");
     }
-    // const userExist= await User.find({email})
-    // if(userExist) res.status(400).send('User already exist');
+    const userExist= await User.find({email})
+    if(userExist.length > 0) res.status(400).send('User already exist');
 
     const newUser = new User({userName,email,password});
     try{
